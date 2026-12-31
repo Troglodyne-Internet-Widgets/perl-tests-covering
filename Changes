@@ -5,6 +5,7 @@ Revision history for Perl-Tests-Covering
       that loaded it.  It does not parse a content that the cache already
       describes.  A full refresh of a suite of 298 tests took 362 s instead
       of 866 s, and its memory fell from 1.1 GB to 217 MB.
+    - The POD of each method says what it returns, and has an example.
 
 0.003 2026-11-13 TEODESIAN
     - A checkout with no cache of its own reads the cache of another
