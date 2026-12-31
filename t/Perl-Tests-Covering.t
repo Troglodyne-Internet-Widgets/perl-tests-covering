@@ -461,6 +461,31 @@ subtest _layout => sub {
     is( Perl::Tests::Covering::_layout(undef), undef, 'No content, no layout' );
 };
 
+subtest _layout_of => sub {
+    my $root   = foo_dist();
+    my $blob   = sha1_of( $root, 'lib/Foo.pm' );
+    my $parses = 0;
+    $mock->redefine( _layout => sub { $parses++; return $mock->original('_layout')->(@_) } );
+
+    my $covering = covering($root);
+    my $first    = $covering->_layout_of( $blob, $FOO );
+    is( $covering->_layout_of( $blob, $FOO ), $first, 'A blob that another test loaded has the same layout' );
+    is( $parses,                              1,      'and is parsed once' );
+
+    is( $covering->_layout_of( 'bogus-unparsed', undef ), undef, 'Content that cannot be parsed has no layout' );
+    $covering->_layout_of( 'bogus-unparsed', undef );
+    is( $parses, 2, 'and is not parsed again' );
+
+    foo_records( sub { covering($root)->refresh() } );
+    $parses   = 0;
+    $covering = covering($root);
+    foo_records( sub { $covering->refresh() } );
+    like( $covering->_layout_of( $blob, $FOO ), $first, 'After a refresh, a blob that the cache knows has the layout it had' );
+    is( $parses, 0, 'without a parse' );
+
+    $mock->unmock('_layout');
+};
+
 subtest _touches => sub {
     my $version = { %{ Perl::Tests::Covering::_layout($FOO) }, statements => [ 2, 10, 11, 14, 15, 17, 21 ] };
     my $runs_a  = [ 2, 10, 11, 14, 15 ];
