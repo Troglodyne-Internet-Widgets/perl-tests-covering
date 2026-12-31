@@ -13,8 +13,7 @@
 # up.  It runs the tests the way the pre-commit hook does, with lib/ on the
 # path and nothing else set, so that the records describe the same runs.
 #
-# Install it with the hooks that run it:
-# cp git-hooks/pre-commit git-hooks/post-commit git-hooks/post-merge git-hooks/post-rewrite git-hooks/refresh-coverage .git/hooks/
+# Install it with the hooks that run it: git config core.hooksPath git-hooks
 
 command -v tests-covering >/dev/null 2>&1 || exit 0
 
