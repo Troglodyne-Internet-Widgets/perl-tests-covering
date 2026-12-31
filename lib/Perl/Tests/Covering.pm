@@ -457,6 +457,8 @@ every test.
 
 =back
 
+Returns a Perl::Tests::Covering object.
+
 =cut
 
 sub new {
@@ -498,7 +500,9 @@ sub new {
 
 =head2 root
 
-The absolute path of the root, with symbolic links resolved.
+    my $root = $covering->root();
+
+Returns a string, the absolute path of the root, with symbolic links resolved.
 
 =cut
 
@@ -509,7 +513,10 @@ sub root {
 
 =head2 tests
 
-Every test of the distribution, relative to the root, sorted.
+    my @tests = $covering->tests();
+
+Returns a list of strings: every test of the distribution, relative to the
+root, sorted.
 
 =cut
 
@@ -537,7 +544,9 @@ sub tests {
 
 Brings the records up to date: runs each test that is stale under coverage,
 drops the record of each test that is gone, and writes the cache when anything
-changed.  Returns the tests it ran, relative to the root.
+changed.
+
+Returns a list of strings, the tests that it ran, relative to the root.
 
 L</tests_covering> calls this for you.
 
@@ -584,7 +593,8 @@ sub refresh {
 
     my @tests = $covering->tests_covering(@files);
 
-The tests that cover any of C<@files>, relative to the root, sorted.  A file
+Returns a list of strings: the tests that cover any of C<@files>, relative to
+the root, sorted.  A file
 that is relative is relative to the current directory, as it is on a command
 line.  A file outside the root adds nothing.  A file that no test loads adds
 what the map and C<unexplained> say, as L</THE MAP> describes.
@@ -622,8 +632,8 @@ sub tests_covering {
 
     my @tests = $covering->tests_covering_diff($diff);
 
-The tests that a change could break, relative to the root, sorted.  C<$diff>
-is the text of a unified diff from git, such as C<git diff --cached>.  Its
+Returns a list of strings: the tests that a change can break, relative to the
+root, sorted.  C<$diff> is the text of a unified diff from git, such as C<git diff --cached>.  Its
 paths are relative to the current directory, which for git is the top of the
 work tree.
 
@@ -673,8 +683,8 @@ sub tests_covering_diff {
 
     my @tests = $covering->tests_covering_sub( $file, $name );
 
-The tests that ran any statement of the sub C<$name> in C<$file>, relative to
-the root, sorted.  C<$name> matches with or without its package.  It calls
+Returns a list of strings: the tests that ran any statement of the sub C<$name>
+in C<$file>, relative to the root, sorted.  C<$name> matches with or without its package.  It calls
 L</refresh> first, and dies when C<$file> has no such sub.
 
 A test whose record has no lines for C<$file> is reported when it loaded the
@@ -705,9 +715,10 @@ sub tests_covering_sub {
 
     my @files = $covering->files_covered_by($test);
 
-The files that C<$test> loaded, relative to the root, sorted: the reverse of
-L</tests_covering>.  It calls L</refresh> first.  A test that is not a test of
-the distribution covers nothing.
+Returns a list of strings: the files that C<$test> loaded, relative to the
+root, sorted, which is the reverse of L</tests_covering>.  It calls
+L</refresh> first.  A test that is not a test of the distribution covers
+nothing.  It dies when C<$test> is not given.
 
 =cut
 

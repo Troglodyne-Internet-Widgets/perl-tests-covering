@@ -4,7 +4,7 @@ Perl::Tests::Covering - Which tests run the file you just changed, from coverage
 
 # VERSION
 
-version 0.003
+version 0.004
 
 # SYNOPSIS
 
@@ -343,15 +343,26 @@ Every option is optional.
     explains: `none`, the default, chooses no test for it, and `all` chooses
     every test.
 
+Returns a Perl::Tests::Covering object.
+
 # METHODS
 
 ## root
 
-The absolute path of the root, with symbolic links resolved.
+```perl
+my $root = $covering->root();
+```
+
+Returns a string, the absolute path of the root, with symbolic links resolved.
 
 ## tests
 
-Every test of the distribution, relative to the root, sorted.
+```perl
+my @tests = $covering->tests();
+```
+
+Returns a list of strings: every test of the distribution, relative to the
+root, sorted.
 
 ## refresh
 
@@ -361,7 +372,9 @@ my @ran = $covering->refresh();
 
 Brings the records up to date: runs each test that is stale under coverage,
 drops the record of each test that is gone, and writes the cache when anything
-changed.  Returns the tests it ran, relative to the root.
+changed.
+
+Returns a list of strings, the tests that it ran, relative to the root.
 
 ["tests\_covering"](#tests_covering) calls this for you.
 
@@ -371,7 +384,8 @@ changed.  Returns the tests it ran, relative to the root.
 my @tests = $covering->tests_covering(@files);
 ```
 
-The tests that cover any of `@files`, relative to the root, sorted.  A file
+Returns a list of strings: the tests that cover any of `@files`, relative to
+the root, sorted.  A file
 that is relative is relative to the current directory, as it is on a command
 line.  A file outside the root adds nothing.  A file that no test loads adds
 what the map and `unexplained` say, as ["THE MAP"](#the-map) describes.
@@ -387,8 +401,8 @@ from after it, says it covers one of the files.  See
 my @tests = $covering->tests_covering_diff($diff);
 ```
 
-The tests that a change could break, relative to the root, sorted.  `$diff`
-is the text of a unified diff from git, such as `git diff --cached`.  Its
+Returns a list of strings: the tests that a change can break, relative to the
+root, sorted.  `$diff` is the text of a unified diff from git, such as `git diff --cached`.  Its
 paths are relative to the current directory, which for git is the top of the
 work tree.
 
@@ -403,8 +417,8 @@ the change may not reach.
 my @tests = $covering->tests_covering_sub( $file, $name );
 ```
 
-The tests that ran any statement of the sub `$name` in `$file`, relative to
-the root, sorted.  `$name` matches with or without its package.  It calls
+Returns a list of strings: the tests that ran any statement of the sub `$name`
+in `$file`, relative to the root, sorted.  `$name` matches with or without its package.  It calls
 ["refresh"](#refresh) first, and dies when `$file` has no such sub.
 
 A test whose record has no lines for `$file` is reported when it loaded the
@@ -416,9 +430,10 @@ file at all, as ["tests\_covering"](#tests_covering) would.
 my @files = $covering->files_covered_by($test);
 ```
 
-The files that `$test` loaded, relative to the root, sorted: the reverse of
-["tests\_covering"](#tests_covering).  It calls ["refresh"](#refresh) first.  A test that is not a test of
-the distribution covers nothing.
+Returns a list of strings: the files that `$test` loaded, relative to the
+root, sorted, which is the reverse of ["tests\_covering"](#tests_covering).  It calls
+["refresh"](#refresh) first.  A test that is not a test of the distribution covers
+nothing.  It dies when `$test` is not given.
 
 # SEE ALSO
 
@@ -443,9 +458,10 @@ Current Maintainers:
 
 - George S. Baugh <george@troglodyne.net>
 
-# CONTRIBUTOR
+# CONTRIBUTORS
 
-troglodyne-robot <trogbot@troglodyne.net>
+- troglodyne-bot <troglodyne-bot@users.noreply.github.com>
+- troglodyne-robot <trogbot@troglodyne.net>
 
 # COPYRIGHT AND LICENSE
 

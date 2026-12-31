@@ -1,0 +1,27 @@
+flavor: troglodyne-compat
+source:
+  git: https://github.com/Troglodyne-Internet-Widgets/perl-slop-plugin.git
+  path: skills/packaging-perl
+variables:
+  DIST: Perl-Tests-Covering
+  AUTHOR_NAME: George S. Baugh
+  AUTHOR_EMAIL: george@troglodyne.net
+  COPYRIGHT_HOLDER: Troglodyne LLC
+  YEAR: '2026'
+  GITHUB_USER: Troglodyne-Internet-Widgets
+  CPAN_ID: TEODESIAN
+  DATE: '2026-09-19'
+checks:
+  DistIni:
+    overrides:
+      # Changes is written by hand, each entry under the heading {{$NEXT}},
+      # which [NextRelease] turns into the version and the date at the release.
+      # [Git::ChangelogFromTrailers] reads the Changelog trailers of the
+      # commits instead, and the commits since 0.003 have none, so it would
+      # stop the release and leave out the entries that Changes has.
+      Git::ChangelogFromTrailers: off
+      NextRelease:
+        format: '%v %{yyyy-MM-dd}d TEODESIAN'
+    positions:
+      # Above [Git::Commit], which commits the Changes that it writes.
+      NextRelease: Git::Check
