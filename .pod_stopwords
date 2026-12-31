@@ -32,7 +32,9 @@ backends
 BackPAN
 backtick
 basename
+Baugh
 bugtracker
+changeset
 checksummed
 checksumming
 CHECKSUMS
@@ -85,6 +87,7 @@ dzil
 ECDSA
 ENV
 env
+FakeDiff
 filehandle
 filesystem
 filetest
@@ -94,6 +97,8 @@ FQDN
 GiB
 GraphQL
 greppable
+gzip
+gzipped
 hardcode
 hardcoded
 hardcodes
@@ -116,6 +121,7 @@ LDAP
 LDAPS
 LDIF
 lifecycle
+LLC
 lookups
 loopback
 lowercased
@@ -155,12 +161,17 @@ passwordless
 PCI
 PCIe
 PEM
+perl
 perlcritic
+perls
 perltidy
 PKI
 plaintext
 POSIX
+PPI
 pragmas
+pre
+PRE
 preflight
 proxied
 proxying
@@ -216,6 +227,7 @@ TLDs
 TLS
 TODO
 toolchain
+Troglodyne
 TXT
 udev
 UDP
@@ -244,4 +256,6 @@ VPN
 VPNs
 WAL
 whitespace
+worktree
+WriteFile
 YAML
