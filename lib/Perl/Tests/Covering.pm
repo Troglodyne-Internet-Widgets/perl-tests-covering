@@ -560,6 +560,9 @@ sub refresh {
         push @stale, $test;
     }
 
+    # A version is a layout too, so a blob that the cache knows is not parsed.
+    $self->{layouts} = { %{ $cache->{versions} } };
+
     my $ran      = $self->_run_tests(@stale);
     my $versions = $cache->{versions};
     foreach my $test ( keys %$ran ) {
@@ -1028,7 +1031,7 @@ sub _record {
         # Lines are only good for the content they were counted in, and the
         # file may have changed while the test ran.
         my $run    = $covered->{$rel}{ Digest::MD5::md5_hex($content) } or next;
-        my $layout = _layout($content)                                  or next;
+        my $layout = $self->_layout_of( $blob, $content )               or next;
         $record{executed}{$rel}  = [ sort { $a <=> $b } keys %{ $run->{executed} } ];
         $record{versions}{$blob} = { %$layout, statements => $run->{statements} };
     }
@@ -1343,6 +1346,16 @@ sub _layout {
         }
     }
     return { spans => \@spans, inert => [ sort { $a <=> $b } keys %inert ] };
+}
+
+# The layout of the content whose blob is $blob.  Each test of a refresh loads
+# many of the same files, and a layout depends on the content alone, so each
+# blob is parsed once.
+sub _layout_of {
+    my ( $self, $blob, $content ) = @_;
+
+    $self->{layouts}{$blob} = _layout($content) if !exists $self->{layouts}{$blob};
+    return $self->{layouts}{$blob};
 }
 
 # The first line of each sub named $name, in any package, in some perl.
