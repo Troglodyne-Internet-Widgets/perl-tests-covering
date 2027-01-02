@@ -1,6 +1,8 @@
 Revision history for Perl-Tests-Covering
 
 {{$NEXT}}
+
+0.004 2027-01-02 TEODESIAN
     - A refresh parses each content of a file once, not once for each test
       that loaded it.  It does not parse a content that the cache already
       describes.  A full refresh of a suite of 298 tests took 362 s instead
